@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Jiejie!</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="jiejie.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+    <div id="adminPanel" class="admin-panel">
+        <div class="admin-header">
+            <h5><i class="fas fa-cog me-2"></i>Panel Admin Pengembang</h5>
+            <button id="closeAdminBtn" class="btn-close-admin">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="admin-body">
+            <div class="mb-3">
+                <h6>Ubah Galeri Foto</h6>
+                <div class="mb-2">
+                    <label class="form-label small">URL Foto</label>
+                    <input type="text" class="form-control form-control-sm" id="adminPhotoUrl" placeholder="Masukkan URL gambar">
+                </div>
+                <div class="mb-2">
+                    <label class="form-label small">Judul Foto</label>
+                    <input type="text" class="form-control form-control-sm" id="adminPhotoTitle" placeholder="Masukkan judul foto">
+                </div>
+                <div class="mb-2">
+                    <label class="form-label small">Kategori</label>
+                    <select class="form-select form-select-sm" id="adminPhotoCategory">
+                        <option value="family">Keluarga</option>
+                        <option value="friends">Teman</option>
+                        <option value="special">Spesial</option>
+                    </select>
+                </div>
+                <button type="button" class="btn-admin btn-admin-primary w-100 mb-2" id="adminAddPhotoBtn">
+                    <i class="fas fa-plus me-1"></i>Tambah Foto
+                </button>
+                <button type="button" class="btn-admin btn-admin-secondary w-100 mb-2" id="adminResetGalleryBtn">
+                    <i class="fas fa-undo me-1"></i>Reset ke Default
+                </button>
+                <button type="button" class="btn-admin btn-admin-danger w-100" id="adminClearAllBtn">
+                    <i class="fas fa-trash me-1"></i>Hapus Semua Foto
+                </button>
+            </div>
+            <div class="admin-instructions">
+                <p class="small mb-0"><strong>Catatan:</strong> Panel ini hanya terlihat oleh pengembang. Penerima hadiah tidak dapat mengakses atau mengubah konten website.</p>
+            </div>
+        </div>
+        <div class="admin-footer">
+            <button id="lockWebsiteBtn" class="btn-admin btn-admin-dark w-100">
+                <i class="fas fa-lock me-1"></i>Kunci Website
+            </button>
+        </div>
+    </div>
+    <button id="adminToggleBtn" class="btn-admin-toggle">
+        <i class="fas fa-user-secret"></i>
+    </button>
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-birthday-cake me-2"></i>Happy Birthday
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Beranda</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#cake">Kue Ulang Tahun</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#cards">Kartu Ucapan</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <section id="home" class="min-vh-100 d-flex align-items-center">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 order-2 order-lg-1">
+                    <h1 class="display-3 fw-bold">Happy Level Up!!</h1>
+                    <h2 class="display-5 fw-bold mb-4">Lovely Jiejie!</h2>
+                    <p class="lead mb-4">In this lovely day may all your wishes becomes true, stay cute and happy</p>
+                    <div class="d-flex gap-3 flex-wrap">
+                        <a href="#cake" class="btn btn-primary btn-lg">
+                            <i class="fas fa-birthday-cake me-2"></i>Light Up the Candle!!
+                        </a>
+                        <a href="#cards" class="btn btn-outline btn-lg">
+                            <i class="fas fa-heart me-2"></i>Open the Wishes Card!
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-6 order-1 order-lg-2 text-center position-relative">
+                    <div class="balloons-container">
+                        <div class="balloon balloon1"></div>
+                        <div class="balloon balloon2"></div>
+                        <div class="balloon balloon3"></div>
+                        <div class="balloon balloon4"></div>
+                        <div class="balloon balloon5"></div>
+                    </div>
+                    <div class="main-image-container mt-4 mt-lg-0">
+                        <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                             alt="Birthday Celebration" class="img-fluid main-image">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="confetti-canvas"></div>
+    </section>
+    <section id="cake" class="py-5 min-vh-100 d-flex align-items-center">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6 order-lg-2">
+                    <h2 class="section-title mb-4">Special B'Day Cake</h2>
+                    <p class="lead mb-4">Jie light up your candle to make a magic wish!!</p>
+                    <div class="cake-controls mb-5">
+                        <button id="lightAll" class="btn btn-primary btn-lg me-3 mb-2">
+                            <i class="fas fa-fire me-2"></i>Light Up All the Candles Ok
+                        </button>
+                        <button id="blowAll" class="btn btn-secondary btn-lg mb-2">
+                            <i class="fas fa-wind me-2"></i>Blow Up All the Candles Now
+                        </button>
+                        <p class="mt-3">Click the Candles One By One Oyyy, Don't Cheating >.></p>
+                    </div>
+                    <div class="birthday-wish p-4 rounded">
+                        <h4><i class="fas fa-gift me-2"></i> A Quick Messages For You:</h4>
+                        <p id="wishMessage" class="mb-0">I wish that this new age of you bring more happiness, fortune, true love, and we can be friend for looonggg time okayyyy. Thankyou for everything, for becomes my lovely sister even tho sometimes you're testing my patience >.></p>
+                    </div>
+                </div>
+                <div class="col-lg-6 order-lg-1">
+                    <div class="cake-container">
+                        <div class="cake-decoration flower-decoration"></div>
+                        <div class="cake-decoration chocolate-decoration"></div>
+                        <div class="cake-decoration chocolate-decoration"></div>
+                        <div class="cake-decoration chocolate-decoration"></div>
+                        <div class="cake-glow"></div>
+                        <div class="cake-top">
+                            <div class="candles">
+                                <div class="candle" id="candle1">
+                                    <div class="flame"></div>
+                                    <div class="wick"></div>
+                                    <div class="candle-body"></div>
+                                </div>
+                                <div class="candle" id="candle2">
+                                    <div class="flame"></div>
+                                    <div class="wick"></div>
+                                    <div class="candle-body"></div>
+                                </div>
+                                <div class="candle" id="candle3">
+                                    <div class="flame"></div>
+                                    <div class="wick"></div>
+                                    <div class="candle-body"></div>
+                                </div>
+                                <div class="candle" id="candle4">
+                                    <div class="flame"></div>
+                                    <div class="wick"></div>
+                                    <div class="candle-body"></div>
+                                </div>
+                                <div class="candle" id="candle5">
+                                    <div class="flame"></div>
+                                    <div class="wick"></div>
+                                    <div class="candle-body"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="cake-middle"></div>
+                        <div class="cake-bottom"></div>
+                        <div class="plate"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="cards" class="py-5 min-vh-100 d-flex align-items-center">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6">
+                    <h2 class="section-title mb-4">Secret Wishes Card</h2>
+                    <p class="lead mb-4">Jie flip the card to finding the SSR wishing card, don't cheating :3 (I also don't know wehre's the right card LOL cuz its generated randomly). Oh also make sure you opoen at least 2 cards to reveal the secret messages ehe</p>
+                    <div class="instructions p-4 rounded mb-5">
+                        <h5><i class="fas fa-info-circle me-2"></i>How To Play:</h5>
+                        <p class="mb-0">Click the card one by one to flipping it okay, there's only one special card that'll reveal the sercret wishes OvO</p>
+                    </div>
+                    <div class="result-message text-center p-4 rounded d-none">
+                        <h3 class="text-primary"><i class="fas fa-star me-2"></i>YATTTAAA!</h3>
+                        <p class="lead">YOU'VE FOUND IT, JIE!</p>
+                        <div class="revealed-message p-3 mt-3">
+                            <h2 class="special-message">Happy Birthday My Beloved Jiejie!</h2>
+                            <p class="mt-3">Khekhekhekhe You've wasted a bit of your time here, but ANW once again happy level up. Enjoy your on going 30s and letter tell me about your impression for this website pweaseee</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="game-container">
+                        <div class="memory-game">
+                        </div>
+                        <div class="text-center mt-4">
+                            <button id="resetCards" class="btn btn-primary">
+                                <i class="fas fa-redo me-2"></i>Play Again
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer class="py-4 text-center">
+        <div class="container">
+            <p class="mb-2">Dibuat dengan <i class="fas fa-heart"></i> untuk Jiejie tercinta</p>
+            <p class="mb-0">© <span id="currentYear"></span> - Happy Birthday Website</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- JavaScript Kustom -->
+    <script src="jiejie.js"></script>
+</body>
+</html>
